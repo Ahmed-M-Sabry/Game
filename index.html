@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Coin Rush Adventure</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game-shell">
+    <section class="game-panel">
+      <header class="hud" aria-label="Game heads up display">
+        <div class="hud-card">
+          <span class="hud-label">Score</span>
+          <strong id="scoreValue">0</strong>
+        </div>
+        <div class="hud-card">
+          <span class="hud-label">Lives</span>
+          <strong id="livesValue">3</strong>
+        </div>
+        <div class="hud-card">
+          <span class="hud-label">Level</span>
+          <strong id="levelValue">1</strong>
+        </div>
+        <div class="hud-card">
+          <span class="hud-label">Mode</span>
+          <strong>Endless</strong>
+        </div>
+      </header>
+
+      <section class="play-area">
+        <canvas id="gameCanvas" width="960" height="540" aria-label="2D platform game"></canvas>
+
+        <div class="overlay active" id="startOverlay">
+          <div class="overlay-card">
+            <p class="eyebrow">Cartoon Arcade</p>
+            <h1>Coin Rush Adventure</h1>
+            <p class="overlay-text">
+              اجمع العملات، تجنب الوحوش والعقبات، وخذ الـ Power-ups في الوقت المناسب حتى ترفع السكور وتعيش أطول وقت ممكن.
+            </p>
+            <div class="info-grid">
+              <div class="info-pill">Move: A / D أو الأسهم</div>
+              <div class="info-pill">Jump: W / Space / ↑</div>
+              <div class="info-pill">Touch: أزرار الشاشة</div>
+              <div class="info-pill">Power-ups: Shield + Speed</div>
+            </div>
+            <button class="primary-btn" id="playButton" type="button">Play</button>
+          </div>
+        </div>
+
+        <div class="overlay" id="gameOverOverlay">
+          <div class="overlay-card small">
+            <p class="eyebrow danger">Game Over</p>
+            <h2 id="gameOverTitle">Try Again!</h2>
+            <p class="overlay-text">Final Score: <strong id="finalScoreValue">0</strong></p>
+            <button class="primary-btn" id="restartButton" type="button">Restart</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="mobile-controls" aria-label="Mobile game controls">
+        <button class="control-btn" id="leftButton" type="button">◀</button>
+        <button class="control-btn jump" id="jumpButton" type="button">Jump</button>
+        <button class="control-btn" id="rightButton" type="button">▶</button>
+      </section>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
